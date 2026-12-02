@@ -57,7 +57,7 @@ enum IPACategory: String, CaseIterable, Identifiable {
         .init(symbol: "æ", word: "cat", highlight: "a"),
         .init(symbol: "ʌ", word: "cup", highlight: "u"),
         .init(symbol: "ɑː", word: "father", highlight: "a"),
-        .init(symbol: "ɒ", word: "hot", highlight: "o"),
+        .init(symbol: "ɒ", word: "cloth", highlight: "o"),
     ]
 
     private static let diphthongList: [IPASymbol] = [
