@@ -18,8 +18,20 @@ struct IPAChartView: View {
                     .frame(maxWidth: .infinity)
             }
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { containerWidth = $0 }
+            .background(
+                LinearGradient(
+                    colors: [.manuscriptPaperLight, .manuscriptPaperDark],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .ignoresSafeArea()
+            )
             .navigationTitle("IPA Chart")
+            .toolbarBackground(.hidden, for: .navigationBar)
         }
+        // Parchment and ink only read correctly as light; keep them fixed.
+        .preferredColorScheme(.light)
+        .tint(.manuscriptRed)
     }
 
     @ViewBuilder
@@ -41,10 +53,16 @@ struct IPAChartView: View {
 
     private func section(_ category: IPACategory, columns: Int) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(category.title)
-                .font(.headline)
-                .foregroundStyle(category.tint)
-                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(category.title)
+                    .font(.system(.headline, design: .serif).smallCaps())
+                    .tracking(1.5)
+                    .foregroundStyle(category.tint)
+                    .accessibilityAddTraits(.isHeader)
+                Rectangle()
+                    .fill(category.tint.opacity(0.5))
+                    .frame(height: 1)
+            }
             LazyVGrid(
                 columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: columns),
                 spacing: 8

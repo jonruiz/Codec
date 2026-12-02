@@ -14,17 +14,21 @@ struct IPATileView: View {
                 .minimumScaleFactor(0.6)
             Text(exampleWord)
                 .font(.footnote)
-                .foregroundStyle(.primary)
+                .foregroundStyle(Color.manuscriptInk)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity, minHeight: 64)
         .padding(.vertical, 8)
         .padding(.horizontal, 4)
-        .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(Color.manuscriptPaperLight.opacity(0.7), in: RoundedRectangle(cornerRadius: 4))
         .overlay {
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(tint.opacity(0.35), lineWidth: 1)
+            // Double-ruled frame, like a ruled manuscript cell.
+            RoundedRectangle(cornerRadius: 4)
+                .strokeBorder(tint.opacity(0.7), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 2)
+                .strokeBorder(tint.opacity(0.25), lineWidth: 0.5)
+                .padding(3)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(item.symbol), as in \(item.word)")
@@ -42,7 +46,7 @@ struct IPATileView: View {
 }
 
 #Preview {
-    IPATileView(item: .init(symbol: "ʃ", word: "ship", highlight: "sh"), tint: .orange)
+    IPATileView(item: .init(symbol: "ʃ", word: "ship", highlight: "sh"), tint: .manuscriptRed)
         .frame(width: 90)
         .padding()
 }

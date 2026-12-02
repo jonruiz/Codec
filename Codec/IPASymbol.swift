@@ -27,9 +27,9 @@ enum IPACategory: String, CaseIterable, Identifiable {
 
     var tint: Color {
         switch self {
-        case .monophthongs: .blue
-        case .diphthongs: .purple
-        case .consonants: .orange
+        case .monophthongs: .manuscriptRed
+        case .diphthongs: .manuscriptPurple
+        case .consonants: .manuscriptGold
         }
     }
 
