@@ -13,8 +13,9 @@ struct IPATileView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             Text(exampleWord)
-                .font(.footnote)
-                .foregroundStyle(Color.manuscriptInk)
+                .font(.system(.footnote, design: .serif))
+                // Muted so the tinted highlight stands out by contrast.
+                .foregroundStyle(Color.manuscriptInk.opacity(0.65))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
@@ -34,12 +35,13 @@ struct IPATileView: View {
         .accessibilityLabel("\(item.symbol), as in \(item.word)")
     }
 
-    /// The example word with the sound's letters bold and tinted.
+    /// The example word with the sound's letters larger, heavier, and tinted,
+    /// like a rubricated initial in a manuscript.
     private var exampleWord: AttributedString {
         var text = AttributedString(item.word)
         if let range = text.range(of: item.highlight) {
             text[range].foregroundColor = tint
-            text[range].font = .footnote.bold()
+            text[range].font = .system(.subheadline, design: .serif).weight(.bold)
         }
         return text
     }
