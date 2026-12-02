@@ -28,12 +28,12 @@ struct IPAChartView: View {
             if isWide {
                 HStack(alignment: .top, spacing: 24) {
                     section(.monophthongs, columns: 4)
-                    section(.diphthongs, columns: 4)
+                    section(.diphthongs, columns: 3)
                 }
                 section(.consonants, columns: 8)
             } else {
                 section(.monophthongs, columns: 4)
-                section(.diphthongs, columns: 4)
+                section(.diphthongs, columns: 3)
                 section(.consonants, columns: 4)
             }
         }

@@ -49,22 +49,27 @@ enum IPACategory: String, CaseIterable, Identifiable {
         .init(symbol: "e", word: "bed", highlight: "e"),
         .init(symbol: "ə", word: "about", highlight: "a"),
         .init(symbol: "ɜː", word: "bird", highlight: "ir"),
-        .init(symbol: "ɔː", word: "saw", highlight: "aw"),
+        .init(symbol: "ɔː", word: "glory", highlight: "o"),
+        .init(symbol: "ɛ", word: "bed", highlight: "e"),
+        .init(symbol: "ɚ", word: "her", highlight: "er"),
+        .init(symbol: "ɝ", word: "bird", highlight: "ir"),
+        .init(symbol: "ɔ", word: "cloth", highlight: "o"),
         .init(symbol: "æ", word: "cat", highlight: "a"),
         .init(symbol: "ʌ", word: "cup", highlight: "u"),
-        .init(symbol: "ɑː", word: "car", highlight: "ar"),
+        .init(symbol: "ɑː", word: "father", highlight: "a"),
         .init(symbol: "ɒ", word: "hot", highlight: "o"),
     ]
 
     private static let diphthongList: [IPASymbol] = [
-        .init(symbol: "ɪə", word: "here", highlight: "ere"),
-        .init(symbol: "eɪ", word: "day", highlight: "ay"),
-        .init(symbol: "ʊə", word: "tour", highlight: "our"),
+        .init(symbol: "ɪə", word: "hear", highlight: "ear"),
+        .init(symbol: "eɪ", word: "fake", highlight: "a"),
+        .init(symbol: "oʊ", word: "gold", highlight: "o"),
+        .init(symbol: "ʊə", word: "pure", highlight: "ure"),
         .init(symbol: "ɔɪ", word: "boy", highlight: "oy"),
-        .init(symbol: "əʊ", word: "go", highlight: "o"),
-        .init(symbol: "eə", word: "hair", highlight: "air"),
-        .init(symbol: "aɪ", word: "my", highlight: "y"),
-        .init(symbol: "aʊ", word: "now", highlight: "ow"),
+        .init(symbol: "əʊ", word: "gold", highlight: "o"),
+        .init(symbol: "eə", word: "there", highlight: "ere"),
+        .init(symbol: "aɪ", word: "right", highlight: "igh"),
+        .init(symbol: "aʊ", word: "vow", highlight: "ow"),
     ]
 
     private static let consonantList: [IPASymbol] = [
