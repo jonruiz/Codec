@@ -29,8 +29,6 @@ struct IPAChartView: View {
             .navigationTitle("IPA Chart")
             .toolbarBackground(.hidden, for: .navigationBar)
         }
-        // Parchment and ink only read correctly as light; keep them fixed.
-        .preferredColorScheme(.light)
         .tint(.manuscriptRed)
     }
 
