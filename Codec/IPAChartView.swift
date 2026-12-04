@@ -20,15 +20,7 @@ struct IPAChartView: View {
         .switcherClearance()
         .scrollEdgeEffectStyle(.soft, for: .top)
         .scrollEdgeEffectStyle(.soft, for: .bottom)
-        .background(
-            LinearGradient(
-                colors: [.manuscriptPaperLight, .manuscriptPaperDark],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .ignoresSafeArea()
-        )
-        .tint(.manuscriptRed)
+        .manuscriptBackground()
     }
 
     @ViewBuilder
