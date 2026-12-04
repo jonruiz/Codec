@@ -14,17 +14,16 @@ struct NATOAlphabetView: View {
 
     private var columnCount: Int { containerWidth >= wideThreshold ? 7 : 4 }
 
-    private var items: [SpelledItem] {
-        text.isEmpty
-            ? NATOCodeWord.letters.enumerated().map { SpelledItem(id: $0.offset, content: .code($0.element)) }
-            : SpelledItem.spell(text)
-    }
-
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 field
-                section
+                if text.isEmpty {
+                    section("Alphabet", tint: .manuscriptRed, items: Self.items(for: NATOCodeWord.letters))
+                    section("Numbers", tint: .manuscriptGold, items: Self.items(for: NATOCodeWord.digits))
+                } else {
+                    section("Spelling", tint: .manuscriptRed, items: SpelledItem.spell(text))
+                }
             }
             .padding()
             .frame(maxWidth: 1100)
@@ -59,16 +58,20 @@ struct NATOAlphabetView: View {
         }
     }
 
-    private var section: some View {
+    private static func items(for words: [NATOCodeWord]) -> [SpelledItem] {
+        words.enumerated().map { SpelledItem(id: $0.offset, content: .code($0.element)) }
+    }
+
+    private func section(_ title: LocalizedStringKey, tint: Color, items: [SpelledItem]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(text.isEmpty ? "Alphabet" : "Spelling")
+                Text(title)
                     .font(.system(.headline, design: .serif).smallCaps())
                     .tracking(1.5)
-                    .foregroundStyle(Color.manuscriptRed)
+                    .foregroundStyle(tint)
                     .accessibilityAddTraits(.isHeader)
                 Rectangle()
-                    .fill(Color.manuscriptRed.opacity(0.5))
+                    .fill(tint.opacity(0.5))
                     .frame(height: 1)
             }
             LazyVGrid(

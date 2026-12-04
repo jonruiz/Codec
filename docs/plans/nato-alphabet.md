@@ -1,9 +1,9 @@
 # NATO phonetic alphabet screen
 
-**Status:** Implemented, uncommitted. Verification: the build succeeds and the portrait and typed-text previews were checked. The landscape preview, the IPA chart after the background refactor, an app run, and the Dynamic Type and VoiceOver checks are still outstanding.
+**Status:** Implemented in `172c329`; the Numbers section was added afterwards. Verification: the build succeeds and the portrait and typed-text previews were checked. The landscape preview, the IPA chart after the background refactor, an app run, and the Dynamic Type and VoiceOver checks are still outstanding.
 
 ## Context
-A second reference screen: the NATO/ICAO spelling alphabet. With an empty text field it lists Alfa–Zulu in order. Typing spells the text, with ICAO words for digits (Zero, One, Two, Tree, Four, Fife, Six, Seven, Eight, Niner). It uses the manuscript look of the IPA chart. Each code word has a bold tinted initial and the rest in ink: vowel words (Alfa, Echo, India, Oscar, Uniform) in `ManuscriptRed`, other letters in `ManuscriptBlue`, digits in `ManuscriptGold`.
+A second reference screen: the NATO/ICAO spelling alphabet. With an empty text field it lists Alfa–Zulu in order, then a Numbers section with the digit words. Typing spells the text, with ICAO words for digits (Zero, One, Two, Tree, Four, Fife, Six, Seven, Eight, Niner). It uses the manuscript look of the IPA chart. Each code word has a bold tinted initial and the rest in ink: vowel words (Alfa, Echo, India, Oscar, Uniform) in `ManuscriptRed`, other letters in `ManuscriptBlue`, digits in `ManuscriptGold`.
 
 ## Files
 - `ManuscriptBackground.swift`: `View.manuscriptBackground()`, the paper gradient and red tint, shared with `IPAChartView`.
