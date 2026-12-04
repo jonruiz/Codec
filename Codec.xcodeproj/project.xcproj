@@ -14,6 +14,7 @@
     { "kind": "folder", "path": "Codec", "target-membership": [ "Codec" ] },
     { "kind": "folder", "path": "IconSource" },
     { "kind": "folder", "path": "docs" },
+    { "path": "CLAUDE.md" },
     {
       "kind": "group",
       "name": "Products",

@@ -1,0 +1,23 @@
+# Codec
+
+iOS/iPadOS 27 SwiftUI app (iPhone + iPad): a code and signal reference, starting with the IPA chart.
+
+## Navigation
+- Screens are peers, registered in `AppScreen` (`Codec/AppScreen.swift`). Add a screen by adding a case with its title, icon, group, keywords and content.
+- No tab bar or navigation bar. A floating glass switcher (`ScreenSwitcher.swift`) sits bottom-trailing; its corner is set by `SwitcherLayout.alignment`.
+- Scrolling screens apply `.switcherClearance()` so content can scroll clear of the switcher.
+
+## Code
+- SwiftUI and Swift concurrency only; no Combine.
+
+## Plans and docs
+- Write plans to `docs/plans/<topic>.md` (plain topic name, no date) in the repo, not outside it.
+- Start each plan with a `Status:` line and update it when work lands or the build differs from the plan.
+
+## Git
+- Keep commits small and unrelated changes separate.
+- Don't commit unless asked.
+
+## Keeping this file current
+- If a task changes a convention or pattern described here, or you find a rule here is wrong, propose the update to this file in the same change and say why.
+- Keep it short. Don't add things the code already shows, or one-off decisions (those go in `docs/plans/`).
