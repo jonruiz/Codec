@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 
 struct ContentView: View {
@@ -25,6 +26,18 @@ struct ContentView: View {
         .focusedSceneValue(\.selectedScreen, $selection)
         .focusedSceneValue(\.isSwitcherPresented, $isSwitcherPresented)
         .onChange(of: selection) { switcherState.isCompact = false }
+        .onOpenURL { url in
+            if let screen = AppScreen(url: url) { show(screen) }
+        }
+        .onAppIntentExecution(OpenScreenIntent.self) { intent in
+            show(intent.screen)
+        }
+    }
+
+    /// Every external request to open a screen (URL or App Intent) lands here.
+    private func show(_ screen: AppScreen) {
+        selection = screen
+        isSwitcherPresented = false
     }
 }
 

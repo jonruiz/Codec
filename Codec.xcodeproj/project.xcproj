@@ -11,7 +11,21 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "Codec", "target-membership": [ "Codec" ] },
+    {
+      "kind": "folder",
+      "path": "Codec",
+      "target-membership": [
+        "Codec",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Codec",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    },
     { "kind": "folder", "path": "IconSource" },
     { "kind": "folder", "path": "docs" },
     { "path": "CLAUDE.md" },
@@ -44,6 +58,7 @@
         "ENABLE_PREVIEWS": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Codec/Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Codec",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",

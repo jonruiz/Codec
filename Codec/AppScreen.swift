@@ -12,12 +12,15 @@ enum AppScreenGroup: String, CaseIterable {
 }
 
 /// The registry of top-level, peer screens. Adding a screen means adding a case here.
-enum AppScreen: String, CaseIterable, Identifiable {
-    case ipa
-    case nato
+///
+/// Raw values are persisted IDs used by App Intents, URLs and saved shortcuts.
+/// Never change a raw value; rename the case instead.
+nonisolated enum AppScreen: String, CaseIterable, Identifiable, Sendable {
+    case ipa = "ipa"
+    case nato = "nato"
 }
 
-extension AppScreen {
+nonisolated extension AppScreen {
     var id: Self { self }
 
     /// The name shown in the switcher and elsewhere in the UI.
@@ -29,7 +32,7 @@ extension AppScreen {
     }
 }
 
-extension AppScreen {
+nonisolated extension AppScreen {
     var systemImage: String {
         switch self {
         case .ipa: "character.phonetic"
@@ -51,7 +54,7 @@ extension AppScreen {
         }
     }
 
-    @ViewBuilder
+    @MainActor @ViewBuilder
     var content: some View {
         switch self {
         case .ipa: IPAChartView()

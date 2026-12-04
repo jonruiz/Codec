@@ -4,6 +4,7 @@ iOS/iPadOS 27 SwiftUI app (iPhone + iPad): a code and signal reference, starting
 
 ## Navigation
 - Screens are peers, registered in `AppScreen` (`Codec/AppScreen.swift`). The enum holds only short cases (`.ipa`, `.nato`); add a screen by adding a case, then its `displayName`, icon, group, keywords and content in the extensions.
+- External opens (App Intents, `codec://<screen>` URLs) both route through `ContentView.show(_:)`. `AppScreen` raw values are persisted IDs; never change one. A new screen also needs an entry in `AppScreen+AppEnum.swift`.
 - No tab bar or navigation bar. A floating glass switcher (`ScreenSwitcher.swift`) sits bottom-trailing; its corner is set by `SwitcherLayout.alignment`.
 - Each screen lives in its own folder (`Codec/<Screen>/`) with its views and models. Code used by more than one screen stays at the top level.
 - Scrolling screens apply `.switcherClearance()` so content can scroll clear of the switcher.
