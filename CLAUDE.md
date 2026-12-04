@@ -7,6 +7,9 @@ iOS/iPadOS 27 SwiftUI app (iPhone + iPad): a code and signal reference, starting
 - No tab bar or navigation bar. A floating glass switcher (`ScreenSwitcher.swift`) sits bottom-trailing; its corner is set by `SwitcherLayout.alignment`.
 - Scrolling screens apply `.switcherClearance()` so content can scroll clear of the switcher.
 
+## Theme
+- The accent color is `ManuscriptBlue`, set app-wide in build settings. Screens don't set `.tint`; use `Color.accentColor` for accent elements.
+
 ## Code
 - SwiftUI and Swift concurrency only; no Combine.
 

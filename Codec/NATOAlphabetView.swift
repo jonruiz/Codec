@@ -19,10 +19,10 @@ struct NATOAlphabetView: View {
             VStack(alignment: .leading, spacing: 24) {
                 field
                 if text.isEmpty {
-                    section("Alphabet", tint: .manuscriptRed, items: Self.items(for: NATOCodeWord.letters))
+                    section("Alphabet", tint: .accentColor, items: Self.items(for: NATOCodeWord.letters))
                     section("Numbers", tint: .manuscriptGold, items: Self.items(for: NATOCodeWord.digits))
                 } else {
-                    section("Spelling", tint: .manuscriptRed, items: SpelledItem.spell(text))
+                    section("Spelling", tint: .accentColor, items: SpelledItem.spell(text))
                 }
             }
             .padding()
@@ -54,7 +54,7 @@ struct NATOAlphabetView: View {
         .background(Color.manuscriptPaperLight.opacity(0.7), in: RoundedRectangle(cornerRadius: 4))
         .overlay {
             RoundedRectangle(cornerRadius: 4)
-                .strokeBorder(Color.manuscriptRed.opacity(0.7), lineWidth: 1)
+                .strokeBorder(Color.manuscriptInk.opacity(0.5), lineWidth: 1)
         }
     }
 

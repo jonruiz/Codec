@@ -1,7 +1,8 @@
 import SwiftUI
 
 extension View {
-    /// The manuscript paper gradient behind a screen, with the red accent tint.
+    /// The manuscript paper gradient behind a screen. The accent color is the
+    /// app-wide one, so screens don't set their own tint.
     func manuscriptBackground() -> some View {
         background(
             LinearGradient(
@@ -11,6 +12,5 @@ extension View {
             )
             .ignoresSafeArea()
         )
-        .tint(.manuscriptRed)
     }
 }
