@@ -14,24 +14,27 @@ enum AppScreenGroup: String, CaseIterable {
 /// The registry of top-level, peer screens. Adding a screen means adding a case here.
 enum AppScreen: String, CaseIterable, Identifiable {
     case ipaChart
+    case natoAlphabet
 
     var id: Self { self }
 
     var title: LocalizedStringResource {
         switch self {
         case .ipaChart: "IPA Chart"
+        case .natoAlphabet: "NATO Alphabet"
         }
     }
 
     var systemImage: String {
         switch self {
         case .ipaChart: "character.phonetic"
+        case .natoAlphabet: "textformat.abc"
         }
     }
 
     var group: AppScreenGroup {
         switch self {
-        case .ipaChart: .reference
+        case .ipaChart, .natoAlphabet: .reference
         }
     }
 
@@ -39,6 +42,7 @@ enum AppScreen: String, CaseIterable, Identifiable {
     var keywords: [String] {
         switch self {
         case .ipaChart: ["phonetic", "international phonetic alphabet", "vowels", "consonants", "pronunciation"]
+        case .natoAlphabet: ["phonetic alphabet", "spelling alphabet", "icao", "radio", "alfa bravo"]
         }
     }
 
@@ -46,6 +50,7 @@ enum AppScreen: String, CaseIterable, Identifiable {
     var content: some View {
         switch self {
         case .ipaChart: IPAChartView()
+        case .natoAlphabet: NATOAlphabetView()
         }
     }
 
