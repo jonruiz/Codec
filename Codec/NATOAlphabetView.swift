@@ -97,6 +97,6 @@ struct NATOAlphabetView: View {
 }
 
 #Preview("Typed") {
-    NATOAlphabetView(text: "Hi 42!")
+    NATOAlphabetView(text: "Roger that, 10-4!")
         .environment(SwitcherState())
 }
