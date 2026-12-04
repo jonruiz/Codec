@@ -13,6 +13,7 @@
   "files": [
     { "kind": "folder", "path": "Codec", "target-membership": [ "Codec" ] },
     { "kind": "folder", "path": "IconSource" },
+    { "kind": "folder", "path": "docs" },
     {
       "kind": "group",
       "name": "Products",
