@@ -6,10 +6,13 @@ struct NATOTileView: View {
     var body: some View {
         switch item {
         case .code(let code): codeTile(code)
-        case .space: auxiliaryTile("space")
-        case .other(let character): auxiliaryTile(String(character))
+        case .space: spaceTile
+        case .other(let character): characterTile(String(character))
         }
     }
+
+    /// Scales with Dynamic Type like a text style would.
+    @ScaledMetric(relativeTo: .largeTitle) private var glyphSize: CGFloat = 80
 
     private func codeTile(_ code: NATOCodeWord) -> some View {
         let tint = code.kind.tint
@@ -36,11 +39,28 @@ struct NATOTileView: View {
         .accessibilityLabel("\(String(code.character)), \(code.word)")
     }
 
-    private func auxiliaryTile(_ text: String) -> some View {
-        Text(text)
+    private var spaceTile: some View {
+        Text("space")
             .font(.system(.footnote, design: .serif).italic())
-            .foregroundStyle(Color.manuscriptInk.opacity(0.65))
-            .tile(tint: Color.manuscriptInk.opacity(0.5))
+            .foregroundStyle(Color.manuscriptInk.opacity(0.25))
+            .cell()
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("space")
+    }
+
+    /// A character with no code word: no frame, huge and nearly transparent,
+    /// so it's a watermark rather than another entry to spell out. The glyph
+    /// is an overlay, so its size doesn't change the row height.
+    private func characterTile(_ text: String) -> some View {
+        Color.clear
+            .cell()
+            .overlay {
+                Text(text)
+                    .font(.system(size: glyphSize, design: .serif))
+                    .foregroundStyle(Color.manuscriptInk.opacity(0.07))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+            }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(text)
     }
@@ -58,11 +78,16 @@ struct NATOTileView: View {
 }
 
 private extension View {
-    /// Double-ruled manuscript cell, matching `IPATileView`.
-    func tile(tint: Color) -> some View {
+    /// The size and padding shared by every grid cell, framed or not.
+    func cell() -> some View {
         frame(maxWidth: .infinity, minHeight: 88)
             .padding(.vertical, 8)
             .padding(.horizontal, 4)
+    }
+
+    /// Double-ruled manuscript cell, matching `IPATileView`.
+    func tile(tint: Color) -> some View {
+        cell()
             .background(Color.manuscriptPaperLight.opacity(0.7), in: RoundedRectangle(cornerRadius: 4))
             .overlay {
                 RoundedRectangle(cornerRadius: 4)
@@ -79,6 +104,9 @@ private extension View {
         NATOTileView(item: .code(NATOCodeWord.letters[0]))
         NATOTileView(item: .code(NATOCodeWord.letters[1]))
         NATOTileView(item: .space)
+        NATOTileView(item: .other(","))
+        NATOTileView(item: .other("!"))
     }
     .padding()
+    .background(Color.manuscriptPaperLight)
 }
