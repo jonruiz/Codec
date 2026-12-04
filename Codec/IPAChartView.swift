@@ -10,25 +10,24 @@ struct IPAChartView: View {
     private var isWide: Bool { containerWidth >= wideThreshold }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                content
-                    .padding()
-                    .frame(maxWidth: 1100)
-                    .frame(maxWidth: .infinity)
-            }
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { containerWidth = $0 }
-            .background(
-                LinearGradient(
-                    colors: [.manuscriptPaperLight, .manuscriptPaperDark],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .ignoresSafeArea()
-            )
-            .navigationTitle("IPA Chart")
-            .toolbarBackground(.hidden, for: .navigationBar)
+        ScrollView {
+            content
+                .padding()
+                .frame(maxWidth: 1100)
+                .frame(maxWidth: .infinity)
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { containerWidth = $0 }
+        .switcherClearance()
+        .scrollEdgeEffectStyle(.soft, for: .top)
+        .scrollEdgeEffectStyle(.soft, for: .bottom)
+        .background(
+            LinearGradient(
+                colors: [.manuscriptPaperLight, .manuscriptPaperDark],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .ignoresSafeArea()
+        )
         .tint(.manuscriptRed)
     }
 
@@ -76,8 +75,10 @@ struct IPAChartView: View {
 
 #Preview("Portrait") {
     IPAChartView()
+        .environment(SwitcherState())
 }
 
 #Preview("Landscape", traits: .landscapeLeft) {
     IPAChartView()
+        .environment(SwitcherState())
 }
