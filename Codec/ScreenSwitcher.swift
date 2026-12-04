@@ -190,3 +190,31 @@ struct ScreenSwitcher: View {
         isPresented = false
     }
 }
+
+/// Hosts the switcher over the chart so the glass has real content behind it.
+private struct SwitcherPreview: View {
+    @State private var selection: AppScreen = .ipaChart
+    @State private var isPresented: Bool
+    @State private var state = SwitcherState()
+
+    init(isPresented: Bool) {
+        _isPresented = State(initialValue: isPresented)
+    }
+
+    var body: some View {
+        ZStack(alignment: SwitcherLayout.alignment) {
+            selection.content
+            ScreenSwitcher(selection: $selection, isPresented: $isPresented)
+                .padding(SwitcherLayout.inset)
+        }
+        .environment(state)
+    }
+}
+
+#Preview("Panel") {
+    SwitcherPreview(isPresented: true)
+}
+
+#Preview("Pill") {
+    SwitcherPreview(isPresented: false)
+}
