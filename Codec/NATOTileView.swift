@@ -18,7 +18,8 @@ struct NATOTileView: View {
                 .font(.system(.title, design: .serif))
                 .fontWeight(.semibold)
                 .foregroundStyle(tint)
-            Text(rubricated(code.word, tint: tint))
+            // Digits keep the word plain; the colored numeral above is the accent.
+            Text(code.kind == .digit ? AttributedString(code.word) : rubricated(code.word, tint: tint))
                 .font(.system(.body, design: .serif))
                 .foregroundStyle(Color.manuscriptInk)
                 .lineLimit(1)
