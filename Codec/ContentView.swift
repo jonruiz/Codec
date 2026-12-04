@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @SceneStorage("selectedScreen") private var selection: AppScreen = .ipaChart
+    @SceneStorage("selectedScreen") private var selection: AppScreen = .ipa
     @State private var isSwitcherPresented = false
     @State private var switcherState = SwitcherState()
 

@@ -86,7 +86,7 @@ struct ScreenSwitcher: View {
             HStack(spacing: 8) {
                 Image(systemName: selection.systemImage)
                 if !state.isCompact {
-                    Text(selection.title)
+                    Text(selection.displayName)
                         .lineLimit(1)
                 }
             }
@@ -98,7 +98,7 @@ struct ScreenSwitcher: View {
         .glassEffect(.regular.interactive(), in: .capsule)
         .glassEffectID(glassID, in: namespace)
         .accessibilityLabel("Switch screen")
-        .accessibilityValue(Text(selection.title))
+        .accessibilityValue(Text(selection.displayName))
     }
 
     // MARK: Panel
@@ -165,7 +165,7 @@ struct ScreenSwitcher: View {
             choose(screen)
         } label: {
             HStack {
-                Label(screen.title, systemImage: screen.systemImage)
+                Label(screen.displayName, systemImage: screen.systemImage)
                 Spacer()
                 if screen == selection {
                     Image(systemName: "checkmark")
@@ -193,7 +193,7 @@ struct ScreenSwitcher: View {
 
 /// Hosts the switcher over the chart so the glass has real content behind it.
 private struct SwitcherPreview: View {
-    @State private var selection: AppScreen = .ipaChart
+    @State private var selection: AppScreen = .ipa
     @State private var isPresented: Bool
     @State private var state = SwitcherState()
 

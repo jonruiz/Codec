@@ -22,7 +22,7 @@ struct ScreenCommands: Commands {
                 .keyboardShortcut("k")
             Divider()
             ForEach(Array(AppScreen.allCases.prefix(9).enumerated()), id: \.element) { index, screen in
-                Button(String(localized: screen.title)) { selection = screen }
+                Button(String(localized: screen.displayName)) { selection = screen }
                     .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")))
             }
         }
